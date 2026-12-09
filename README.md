@@ -14,7 +14,7 @@ A [Sine](https://github.com) mod for [Zen Browser](https://zen-browser.app) that
 
 1. Open `about:config` in Zen Browser, search for `sine.allow-unsafe-js`, and set it to **`true`** (required for GitHub-installed JavaScript mods).
 2. Open **Settings > Sine Mods**.
-3. Paste `your-username/zen-double-click-reset-pins` into the custom repository input and install the mod.
+3. Paste `FSSocrates/zen-double-click-reset-pins` into the custom repository input and install the mod.
 4. Restart Zen Browser (or click **Clear startup cache...** in `about:support` if it doesn't apply immediately).
 
 ## License
