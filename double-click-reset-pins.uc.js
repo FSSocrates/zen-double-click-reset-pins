@@ -3,19 +3,18 @@
 // @description    Reset regular pinned tabs to their pinned URL on double-click
 // ==/UserScript==
 
-(function () {
+(() => {
   const STATE_KEY = "__zenDoubleClickResetPins";
 
-  // Clean up any previous instance if Sine reloads the script
+  // Clean up any existing instance before attaching
   if (window[STATE_KEY]?.destroy) {
     window[STATE_KEY].destroy();
   }
 
-  const controller = new AbortController();
-  const { signal } = controller;
+  let active = true;
 
   function onDblClick(event) {
-    if (event.button !== 0) return;
+    if (!active || event.button !== 0) return;
 
     // Ignore clicks on tab action buttons (close, mute, reset icon, etc.)
     if (
@@ -42,27 +41,17 @@
   }
 
   function destroy() {
-    controller.abort();
-    delete window[STATE_KEY];
+    active = false;
+    window.removeEventListener("dblclick", onDblClick, true);
+    window.removeEventListener("load", init);
+    if (window[STATE_KEY]?.destroy === destroy) {
+      delete window[STATE_KEY];
+    }
   }
 
   function init() {
-    window.addEventListener("dblclick", onDblClick, {
-      capture: true,
-      signal,
-    });
-
-    // Hook into Sine's live-unload signal and window teardown
-    window.addEventListener(
-      "sine:unload",
-      (e) => {
-        if (!e?.detail?.id || e.detail.id === "double-click-reset-pins") {
-          destroy();
-        }
-      },
-      { signal }
-    );
-    window.addEventListener("unload", destroy, { once: true, signal });
+    if (!active) return;
+    window.addEventListener("dblclick", onDblClick, true);
   }
 
   window[STATE_KEY] = { destroy };
@@ -70,6 +59,12 @@
   if (document.readyState === "complete") {
     init();
   } else {
-    window.addEventListener("load", init, { once: true, signal });
+    window.addEventListener("load", init, { once: true });
+  }
+
+  if (typeof window.addUnloadListener === "function") {
+    window.addUnloadListener(destroy);
+  } else {
+    window.addEventListener("unload", destroy, { once: true });
   }
 })();
