@@ -3,7 +3,26 @@
   "name": "Double-Click Reset Pinned Tabs",
   "description": "Double-click any regular pinned tab to reset it back to its original pinned URL, just like Essentials tabs.",
   "author": "FSSocrates",
-  "version": "1.0.1",
+  "version": "1.0.2",
+  "createdAt": "2026-12-09",
+  "updatedAt": "2026-12-09",
   "homepage": "https://github.com",
-  "js": "double-click-reset-pins.uc.js"
+  "readme": "https://githubusercontent.com",
+  "scripts": {
+    "double-click-reset-pins.uc.js": {
+      "include": [
+        "chrome://browser/content/browser.xhtml"
+      ],
+      "loadOrder": 1
+    }
+  },
+  "tags": [
+    "pinned-tabs",
+    "tabs",
+    "zen",
+    "sine"
+  ],
+  "fork": [
+    "zen"
+  ]
 }
