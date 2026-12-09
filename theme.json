@@ -3,7 +3,7 @@
   "name": "Double-Click Reset Pinned Tabs",
   "description": "Double-click any regular pinned tab to reset it back to its original pinned URL, just like Essentials tabs.",
   "author": "FSSocrates",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "createdAt": "2026-12-09",
   "updatedAt": "2026-12-09",
   "homepage": "https://github.com",
